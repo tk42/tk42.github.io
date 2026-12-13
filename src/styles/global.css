@@ -411,6 +411,14 @@ ul ul {
     text-decoration: none;
 }
 
+.list-feed .writinglist-date {
+    flex-shrink: 0;
+    font-size: var(--text-s);
+    color: var(--color-text-sub);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
 .list-feed a:hover {
     color: var(--color-accent);
 }

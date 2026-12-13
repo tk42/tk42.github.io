@@ -11,6 +11,7 @@ const sortedNotes = sortByDateDesc(allNotes);
 const entries = sortedNotes.map((note) => ({
   title: note.data.title,
   url: `/notes/${note.slug}`,
+  date: note.data.date,
 }));
 ---
 
