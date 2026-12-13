@@ -11,9 +11,26 @@ const tagsSchema = z
     return val.split(",").map((t: string) => t.trim());
   });
 
+// YAML parses unquoted `date: 2024-05-22` into a Date object; normalize to "YYYY-MM-DD"
+// so that string comparison sorts chronologically.
+const dateSchema = z
+  .union([z.date(), z.string()])
+  .nullable()
+  .optional()
+  .transform((val) => {
+    if (!val) return undefined;
+    if (val instanceof Date) {
+      return isNaN(val.getTime()) ? undefined : val.toISOString().slice(0, 10);
+    }
+    const s = val.trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    const d = new Date(s);
+    return isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
+  });
+
 const commonSchema = z.object({
   title: z.string(),
-  date: z.coerce.string().optional(),
+  date: dateSchema,
   tags: tagsSchema,
   feed: z.enum(["show", "hide"]).optional(),
   publish: z.boolean().optional().default(true),

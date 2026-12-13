@@ -3,15 +3,12 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Feed from "@/components/Feed.astro";
 import Search from "@/components/Search.astro";
 import { getCollection } from "astro:content";
+import { sortByDateDesc } from "@/utils/sort";
 
 const allMemos = await getCollection("memos");
-const sortedMemos = allMemos
-  .filter((m) => m.data.feed === "show")
-  .sort((a, b) => {
-    const da = a.data.date || "";
-    const db = b.data.date || "";
-    return db.localeCompare(da);
-  });
+const sortedMemos = sortByDateDesc(
+  allMemos.filter((m) => m.data.feed === "show"),
+);
 
 const entries = sortedMemos.map((memo) => ({
   title: memo.data.title,
